@@ -146,3 +146,10 @@ fun main() {
     println("Created client is : ${client.print}")
 }
 ```
+
+## Convert string concatenation to string template
+
+```kotlin
+val Client.print: String
+    get() = "${this.bluesky().handle()} ${this.company().name()}"
+```
