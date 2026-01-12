@@ -153,3 +153,10 @@ fun main() {
 val Client.print: String
     get() = "${this.bluesky().handle()} ${this.company().name()}"
 ```
+
+## Remove unnecessary `this`
+
+```kotlin
+val Client.print: String
+    get() = "${bluesky().handle()} ${company().name()}"
+```
