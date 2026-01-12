@@ -182,3 +182,25 @@ fun main() {
     println("Created client is : ${client.print}")
 }
 ```
+
+## Implements function `createClient` and `ClientBuilder`
+
+```kotlin
+fun createClient(consumer: Consumer<ClientBuilder>): Client {
+    val builder = ClientBuilder()
+    consumer.accept(builder)
+    return builder.build()
+}
+
+class ClientBuilder {
+    var firstName: String? = null
+    var lastName: String? = null
+    var bluesky: Bluesky? = null
+    var company: Company? = null
+    var dateOfBirth: LocalDate? = null
+
+    fun build(): Client {
+        return Client(firstName, lastName, company, bluesky, dateOfBirth)
+    }
+}
+```
