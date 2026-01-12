@@ -204,3 +204,23 @@ class ClientBuilder {
     }
 }
 ```
+
+## Use `createClient`
+
+```kotlin
+fun main() {
+    val client = createClient { builder ->
+        builder.firstName = "Jean"
+        builder.lastName = "DUPOND"
+        builder.company = Company(
+            "Company",
+            "Town"
+        )
+        builder.bluesky = Bluesky(
+            "@jeandupond.bsky.social"
+        )
+    }
+
+    println("Created client is : ${client.print}")
+}
+```
