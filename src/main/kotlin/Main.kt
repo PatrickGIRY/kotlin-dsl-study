@@ -20,5 +20,5 @@ fun main() {
         LocalDate.of(2002, Month.MARCH, 20)
     )
 
-    System.out.printf("Created client is : %s%n", client)
+    println("Created client is : $client")
 }
