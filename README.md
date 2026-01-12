@@ -43,3 +43,36 @@ public class Sample {
     }
 }
 ```
+
+## Conversion to kotlin
+
+```kotlin
+fun main() {
+
+}
+```
+
+- Copy the code inside the Java `main` method
+- Paste it in the previous kotlin `main` function
+- Accept the conversion to kotlin
+
+![Kotlin conversion acceptation](kotlin_conversion_acceptation.png)
+
+```kotlin
+fun main() {
+    val client = Client(
+        "Jean",
+        "DUPOND",
+        Company(
+            "Company",
+            "Town"
+        ),
+        Bluesky(
+            "@jeandupond.bsky.social"
+        ),
+        LocalDate.of(2002, Month.MARCH, 20)
+    )
+
+    System.out.printf("Created client is : %s%n", client)
+}
+```
