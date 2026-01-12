@@ -160,3 +160,25 @@ val Client.print: String
 val Client.print: String
     get() = "${bluesky().handle()} ${company().name()}"
 ```
+
+## Create function `createClient` that take a lambda as parameter of type consumer of `ClientBuilder`
+
+[Functional (SAM) interfaces](https://kotlinlang.org/docs/fun-interfaces.html)
+
+```kotlin
+fun createClient(consumer: Consumer<ClientBuilder>): Client {
+    TODO("Not yet implemented")
+}
+
+class ClientBuilder {
+
+}
+
+fun main() {
+    val client = createClient {
+
+    }
+
+    println("Created client is : ${client.print}")
+}
+```
