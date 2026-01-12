@@ -97,3 +97,28 @@ fun main() {
     println("Created client is : $client")
 }
 ```
+
+## Add `print` method extension on `Client`
+
+```kotlin
+fun Client.print(): String {
+    return this.bluesky().handle() + " " + this.company().name()
+}
+
+fun main() {
+    val client = Client(
+        "Jean",
+        "DUPOND",
+        Company(
+            "Company",
+            "Town"
+        ),
+        Bluesky(
+            "@jeandupond.bsky.social"
+        ),
+        LocalDate.of(2002, Month.MARCH, 20)
+    )
+
+    println("Created client is : ${client.print()}")
+}
+```
