@@ -262,3 +262,48 @@ fun main() {
     println("Created client is : ${client.print}")
 }
 ```
+
+## Add `bluesky` block to build and set `Bluesky` using `apply()` method
+
+```kotlin
+class ClientBuilder {
+    var firstName: String? = null
+    var lastName: String? = null
+    private var bluesky: Bluesky? = null
+    var company: Company? = null
+    var dateOfBirth: LocalDate? = null
+
+    fun bluesky(block: BlueskyBuilder.() -> Unit) {
+        bluesky = BlueskyBuilder().apply(block).build()
+    }
+
+    fun build(): Client {
+        return Client(firstName, lastName, company, bluesky, dateOfBirth)
+    }
+}
+
+class BlueskyBuilder {
+
+    var handler: String? = null
+
+    fun build(): Bluesky {
+        return Bluesky(handler)
+    }
+}
+
+fun main() {
+    val client = createClient {
+        firstName = "Jean"
+        lastName = "DUPOND"
+        company = Company(
+            "Company",
+            "Town"
+        )
+        bluesky {
+            handler = "@jeandupond.bsky.social"
+        }
+    }
+
+    println("Created client is : ${client.print}")
+}
+```

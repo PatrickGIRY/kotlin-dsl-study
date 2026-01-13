@@ -1,6 +1,5 @@
 package study
 
-import study.koltin.dsl.model.Bluesky
 import study.koltin.dsl.model.Company
 
 fun main() {
@@ -11,9 +10,9 @@ fun main() {
             "Company",
             "Town"
         )
-        bluesky = Bluesky(
-            "@jeandupond.bsky.social"
-        )
+        bluesky {
+            handler = "@jeandupond.bsky.social"
+        }
     }
 
     println("Created client is : ${client.print}")
