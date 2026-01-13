@@ -18,11 +18,15 @@ class ClientBuilder {
     var firstName: String? = null
     var lastName: String? = null
     private var bluesky: Bluesky? = null
-    var company: Company? = null
+    private var company: Company? = null
     var dateOfBirth: LocalDate? = null
 
     fun bluesky(block: BlueskyBuilder.() -> Unit) {
         bluesky = BlueskyBuilder().apply(block).build()
+    }
+
+    fun company(block: CompanyBuilder.() -> Unit) {
+        company = CompanyBuilder().apply(block).builc()
     }
 
     fun build(): Client {
@@ -37,5 +41,17 @@ class BlueskyBuilder {
     fun build(): Bluesky {
         return Bluesky(handler)
     }
+}
+
+
+class CompanyBuilder {
+    var name: String? = null
+
+    var city: String? = null
+
+    fun builc(): Company {
+        return Company(name, city)
+    }
+
 }
 

@@ -1,15 +1,13 @@
 package study
 
-import study.koltin.dsl.model.Company
-
 fun main() {
     val client = createClient {
         firstName = "Jean"
         lastName = "DUPOND"
-        company = Company(
-            "Company",
-            "Town"
-        )
+        company {
+            name = "Company"
+            city = "Town"
+        }
         bluesky {
             handler = "@jeandupond.bsky.social"
         }
