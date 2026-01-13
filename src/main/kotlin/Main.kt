@@ -4,14 +4,14 @@ import study.koltin.dsl.model.Bluesky
 import study.koltin.dsl.model.Company
 
 fun main() {
-    val client = createClient { builder ->
-        builder.firstName = "Jean"
-        builder.lastName = "DUPOND"
-        builder.company = Company(
+    val client = createClient {
+        firstName = "Jean"
+        lastName = "DUPOND"
+        company = Company(
             "Company",
             "Town"
         )
-        builder.bluesky = Bluesky(
+        bluesky = Bluesky(
             "@jeandupond.bsky.social"
         )
     }

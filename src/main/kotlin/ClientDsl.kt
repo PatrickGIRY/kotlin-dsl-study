@@ -8,7 +8,7 @@ import java.time.LocalDate
 val Client.print: String
     get() = "${bluesky().handle()} ${company().name()}"
 
-fun createClient(consumer: (ClientBuilder) -> Unit): Client {
+fun createClient(consumer: ClientBuilder.() -> Unit): Client {
     val builder = ClientBuilder()
     consumer(builder)
     return builder.build()

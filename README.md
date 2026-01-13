@@ -234,3 +234,31 @@ fun createClient(consumer: (ClientBuilder) -> Unit): Client {
     return builder.build()
 }
 ```
+
+## Change lambda signature to lambda signature with receiver
+
+[Function literals with receiver](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver)
+
+```kotlin
+fun createClient(consumer: ClientBuilder.() -> Unit): Client {
+    val builder = ClientBuilder()
+    consumer(builder)
+    return builder.build()
+}
+
+fun main() {
+    val client = createClient {
+        firstName = "Jean"
+        lastName = "DUPOND"
+        company = Company(
+            "Company",
+            "Town"
+        )
+        bluesky = Bluesky(
+            "@jeandupond.bsky.social"
+        )
+    }
+
+    println("Created client is : ${client.print}")
+}
+```
