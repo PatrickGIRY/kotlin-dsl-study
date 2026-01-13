@@ -224,3 +224,13 @@ fun main() {
     println("Created client is : ${client.print}")
 }
 ```
+
+## Use function type instead of `Consumer<T>` functional interface
+
+```kotlin
+fun createClient(consumer: (ClientBuilder) -> Unit): Client {
+    val builder = ClientBuilder()
+    consumer(builder)
+    return builder.build()
+}
+```

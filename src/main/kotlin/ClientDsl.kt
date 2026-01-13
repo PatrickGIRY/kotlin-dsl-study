@@ -4,14 +4,13 @@ import study.koltin.dsl.model.Bluesky
 import study.koltin.dsl.model.Client
 import study.koltin.dsl.model.Company
 import java.time.LocalDate
-import java.util.function.Consumer
 
 val Client.print: String
     get() = "${bluesky().handle()} ${company().name()}"
 
-fun createClient(consumer: Consumer<ClientBuilder>): Client {
+fun createClient(consumer: (ClientBuilder) -> Unit): Client {
     val builder = ClientBuilder()
-    consumer.accept(builder)
+    consumer(builder)
     return builder.build()
 }
 
