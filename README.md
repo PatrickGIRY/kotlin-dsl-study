@@ -358,3 +358,29 @@ fun main() {
     println("Created client is : ${client.print}")
 }
 ```
+
+## Manage date of birth with infix
+
+```kotlin
+infix fun Int.March(n: Int): LocalDate = LocalDate.of(this, Month.MARCH, n)
+
+val Client.print: String
+    get() = "${bluesky().handle()} ${company().name()} ${dateOfBirth()?.toString() ?: ""}"
+
+fun main() {
+    val client = createClient {
+        firstName = "Jean"
+        lastName = "DUPOND"
+        company {
+            name = "Company"
+            city = "Town"
+        }
+        bluesky {
+            handler = "@jeandupond.bsky.social"
+        }
+        dateOfBirth = 2003 March 20
+    }
+
+    println("Created client is : ${client.print}")
+}
+```

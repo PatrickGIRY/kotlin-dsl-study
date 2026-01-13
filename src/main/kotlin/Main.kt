@@ -11,6 +11,7 @@ fun main() {
         bluesky {
             handler = "@jeandupond.bsky.social"
         }
+        dateOfBirth = 2003 March 20
     }
 
     println("Created client is : ${client.print}")

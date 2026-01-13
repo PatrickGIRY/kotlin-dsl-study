@@ -4,9 +4,10 @@ import study.koltin.dsl.model.Bluesky
 import study.koltin.dsl.model.Client
 import study.koltin.dsl.model.Company
 import java.time.LocalDate
+import java.time.Month
 
 val Client.print: String
-    get() = "${bluesky().handle()} ${company().name()}"
+    get() = "${bluesky().handle()} ${company().name()} ${dateOfBirth()?.toString() ?: ""}"
 
 fun createClient(consumer: ClientBuilder.() -> Unit): Client {
     val builder = ClientBuilder()
@@ -54,4 +55,6 @@ class CompanyBuilder {
     }
 
 }
+
+infix fun Int.March(n: Int): LocalDate = LocalDate.of(this, Month.MARCH, n)
 
